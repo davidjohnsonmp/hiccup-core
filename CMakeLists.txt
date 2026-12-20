@@ -1,12 +1,11 @@
 # hiccup-core: shared code for Hiccup Audio plug-ins
 # SPDX-License-Identifier: AGPL-3.0-or-later
 #
-# A plug-in pulls this in with FetchContent, pinned to a tag:
+# A plug-in pulls this in with FetchContent, pinned to one commit:
 #
 #   FetchContent_Declare(hiccup_core
 #       GIT_REPOSITORY https://github.com/davidjohnsonmp/hiccup-core.git
-#       GIT_TAG v1.0.0
-#       GIT_SHALLOW TRUE)
+#       GIT_TAG <full commit hash>)
 #   FetchContent_MakeAvailable(hiccup_core)
 #
 # and gets:

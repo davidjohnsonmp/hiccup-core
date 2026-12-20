@@ -19,8 +19,7 @@ In the plug-in's top `CMakeLists.txt`, before the engine:
 include(FetchContent)
 FetchContent_Declare(hiccup_core
     GIT_REPOSITORY https://github.com/davidjohnsonmp/hiccup-core.git
-    GIT_TAG v1.0.0
-    GIT_SHALLOW TRUE)
+    GIT_TAG <full commit hash>)   # the hiccup-core commit this plug-in is built against
 FetchContent_MakeAvailable(hiccup_core)
 
 target_link_libraries(my_engine PUBLIC hiccup::core)
@@ -42,10 +41,10 @@ The plug-in's own `packaging/macos/resources` holds `welcome.html` and `conclusi
 
 ## Changing it
 
-Each plug-in is pinned to a tag, so a change here can't alter a released plug-in until that plug-in moves to the new tag.
+Each plug-in is pinned to one hiccup-core commit, so a change here can't alter a released plug-in until that plug-in moves to the new commit.
 
 1. Change hiccup-core and run its tests: `cmake -S . -B build && cmake --build build && ctest --test-dir build`.
-2. Try it in a plug-in without a new tag: configure the plug-in with `-DFETCHCONTENT_SOURCE_DIR_HICCUP_CORE=/path/to/hiccup-core`.
-3. Tag a new version (`v1.0.1`), then change `GIT_TAG` in each plug-in that should have it.
+2. Try it in a plug-in before committing: configure the plug-in with `-DFETCHCONTENT_SOURCE_DIR_HICCUP_CORE=/path/to/hiccup-core`.
+3. Push the change, then set `GIT_TAG` in each plug-in that should have it to the new commit's full hash. A tag such as `v1.1.0` works there too, if you add one on GitHub.
 
 The code is under the GNU AGPL v3, like the plug-ins. The typeface is under the SIL Open Font License (`fonts/OFL.txt`).
